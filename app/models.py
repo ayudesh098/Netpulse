@@ -34,7 +34,9 @@ class DeviceResponse(DeviceCreate):
 class StatusUpdate(BaseModel):
     status: Literal["online", "offline"]
 
-    model_config = ConfigDict(json_schema_extra={"examples": [{"status": "offline"}]})
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"status": "offline"}, {"status": "online"}]}
+    )
 
 
 class AlertResponse(BaseModel):

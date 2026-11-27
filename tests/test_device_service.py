@@ -45,17 +45,25 @@ def test_missing_device(service):
 
 
 def test_initial_offline_registration_has_no_alert(service, device):
-    service.register(device.model_copy(update={"status": "offline"}))
+    registered = service.register(device.model_copy(update={"status": "offline"}))
+    assert registered.status == "offline"
     assert service.list_alerts() == []
 
 
-def test_offline_transition_and_repeated_update(service, device):
+def test_online_to_offline_creates_one_alert(service, device):
     service.register(device)
     assert service.update_status("RTR-101", StatusUpdate(status="offline")).status == "offline"
     alerts = service.list_alerts()
     assert len(alerts) == 1
     assert alerts[0].device_id == "RTR-101"
     assert alerts[0].timestamp.utcoffset().total_seconds() == 0
+
+
+def test_repeated_offline_does_not_create_another_alert(service, device):
+    service.register(device)
+    service.update_status("RTR-101", StatusUpdate(status="offline"))
+    alerts = service.list_alerts()
+    assert len(alerts) == 1
     service.update_status("RTR-101", StatusUpdate(status="offline"))
     assert service.list_alerts() == alerts
     service.update_status("RTR-101", StatusUpdate(status="online"))
