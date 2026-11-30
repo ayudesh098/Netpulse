@@ -46,6 +46,20 @@ def test_walkthrough_and_errors(client):
     assert alerts[0]["device_id"] == "RTR-101"
 
 
+def test_cors_preflight_for_vite_origin(client):
+    response = client.options(
+        "/health",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert response.headers["access-control-allow-credentials"] == "true"
+
+
 @pytest.mark.parametrize(
     "field,value",
     [("ip_address", "::1"), ("ip_address", "999.1.1.1"), ("device_type", "desktop"), ("status", "unknown")],

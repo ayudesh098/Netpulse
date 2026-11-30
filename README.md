@@ -13,9 +13,41 @@ python -m pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-On Windows, activate with `.venv\Scripts\activate` instead. Select the `.venv` interpreter in VS Code. Open http://127.0.0.1:8000/docs for Swagger or http://127.0.0.1:8000/openapi.json for the generated API contract. Run tests with `python -m pytest -q` from the project root.
+On Windows, activate with `.venv\Scripts\activate` instead. Select the `.venv` interpreter in VS Code. Open http://127.0.0.1:8000/docs for Swagger or http://127.0.0.1:8000/openapi.json for the generated API contract. Run the main FastAPI tests with `python -m pytest -q tests` from the project root.
 
 Configure MySQL in a local `.env` using `.env.example` as a template, and set `DEVICE_REPOSITORY=mysql` to enable it. `DATABASE_URL`, when set, takes precedence over `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`; leave it empty to build the URL from those settings. Set `DEVICE_REPOSITORY=memory` to use in-memory storage without connecting to MySQL.
+
+## Frontend
+
+The React + TypeScript application lives in `frontend/`, alongside the root-level FastAPI `app/` package. With Node.js installed, set up and start the frontend from the repository root:
+
+```sh
+npm --prefix frontend install
+cp frontend/.env.example frontend/.env
+npm --prefix frontend run dev
+```
+
+The Vite server runs at http://localhost:5173 and uses
+`VITE_API_BASE_URL=http://localhost:8000` by default. Change it in
+`frontend/.env` to point to a different backend. All frontend requests should
+use helpers under `frontend/src/api/`. The FastAPI app allows browser requests
+from the local Vite origin.
+
+## Release versioning
+
+Use Semantic Versioning (`MAJOR.MINOR.PATCH`) in the root `VERSION` file. Before
+frontend work begins, verify the backend and commit the version update, then
+create an annotated tag for that backend baseline. For example:
+
+```sh
+git add VERSION
+git commit -m "chore: bump version to v0.3.0"
+git tag -a v0.3.0 -m "Release v0.3.0: verified FastAPI backend"
+git push origin main --tags
+```
+
+After the React integration is complete, increment the minor version for the
+backward-compatible frontend feature and push the release tag with its commits.
 
 ## Database migrations
 

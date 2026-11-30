@@ -1,0 +1,114 @@
+#root {
+  min-height: 100vh;
+}
+
+.dashboard {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.topbar {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e4e9e9;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #172e35;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #d7f5eb;
+  color: #087c5a;
+  font-size: 16px;
+}
+
+.health {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid #e4e9e9;
+  border-radius: 999px;
+  color: #55686c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e6a23c;
+}
+
+.health--online .health-dot {
+  background: #17a779;
+}
+
+.health--error .health-dot {
+  background: #d64545;
+}
+
+.welcome {
+  max-width: 720px;
+  padding: clamp(72px, 13vw, 150px) 0;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: #087c5a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  max-width: 680px;
+  margin: 0;
+  color: #172e35;
+  font-size: clamp(40px, 7vw, 68px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.intro {
+  max-width: 560px;
+  margin: 24px 0 0;
+  color: #617478;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.error-message {
+  margin-top: 24px;
+  color: #a52e2e;
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .dashboard {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .topbar {
+    min-height: 68px;
+  }
+
+  .health {
+    font-size: 12px;
+  }
+}
