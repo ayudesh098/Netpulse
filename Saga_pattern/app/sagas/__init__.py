@@ -1,0 +1,1 @@
+"""Saga workflows and persistence primitives for NetPulse."""
